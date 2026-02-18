@@ -1,0 +1,13 @@
+{
+  "college": "VIT Chennai",
+  "degree": "B.Tech",
+  "branch": "Computer Science and Engineering",
+  "branch_code": "CSE",
+  "specialization": "Core",
+  "cgpa": 8.42,
+  "academic_gap": false,
+  "active_backlogs": false,
+  "history_of_backlogs": true,
+  "graduation_year": 2026,
+  "notes": "Open to internships and full-time roles"
+}
