@@ -52,6 +52,7 @@ Thumbs.db
 # ==============================
 app/storage/state.json
 app/storage/attachments/*
+app/storage/*
 
 # ==============================
 # Gmail Credentials

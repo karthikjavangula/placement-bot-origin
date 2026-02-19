@@ -4,10 +4,18 @@ from app.llm.prompts import PROMPT_TEMPLATE
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
-def clean_json(text: str) -> str:
+def clean_json(text) -> str:
+    # Remove json``` in the start and ``` in the end if they exist
     text = text.strip()
-    if text.startswith("```"):
+    if text.startswith("```json"):
+        text = text.split("```json")[1]
+    elif text.startswith("json"):
+        text = text.split("json")[1]
+    elif text.startswith("```"):
         text = text.split("```")[1]
+    # Remove trailing ``` if present
+    if text.endswith("```"):
+        text = text.rsplit("```", 1)[0]
     return text.strip()
 
 def analyze_email(profile_text, email_text, attachments):
@@ -17,8 +25,10 @@ def analyze_email(profile_text, email_text, attachments):
         attachments=attachments
     )
 
+    print("Prompt to LLM:", prompt) # debug only
+
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-2.5-flash-lite",
         contents=prompt
     )
 
